@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Integrales</title>
+
+<script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/nerdamer.core.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Algebra.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Calculus.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Solve.js"></script>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f5f5;
+    padding:20px;
+}
+.container{
+    max-width:800px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+input{
+    width:100%;
+    padding:12px;
+    font-size:18px;
+}
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    font-size:18px;
+    cursor:pointer;
+}
+#resultado{
+    margin-top:20px;
+    padding:15px;
+    background:#eef;
+    border-radius:10px;
+    word-wrap:break-word;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Calculadora de Integrales</h1>
+
+<input type="text" id="funcion"
+placeholder="Ejemplo: 3*x^2+5*x+1">
+
+<button onclick="resolver()">Integrar</button>
+
+<div id="resultado"></div>
+</div>
+
+<script>
+
+function resolver(){
+
+let expr = document.getElementById("funcion").value;
+let salida = document.getElementById("resultado");
+
+try{
+
+let integral = nerdamer.integrate(expr,'x');
+
+salida.innerHTML = `
+<h2>Resultado</h2>
+<p><b>∫(${expr})dx</b></p>
+<p style="font-size:22px;color:blue;">
+${integral.toString()} + C
+</p>
+`;
+
+}
+catch(error){
+
+salida.innerHTML =
+"<b>Error:</b> Expresión no válida.";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
